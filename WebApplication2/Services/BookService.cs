@@ -37,6 +37,7 @@ namespace WebApplication2.Services
             };
 
             _context.Books.Add(book);
+            _context.SaveChanges();
 
             return MapToResponseDto(book);
         }
@@ -57,6 +58,7 @@ namespace WebApplication2.Services
         {
             return new GetBookResponseDto
             {
+                Id = book.Id,
                 Title = book.Title,
                 Author = book.Author,
                 Price = book.Price,

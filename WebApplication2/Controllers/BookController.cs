@@ -56,5 +56,36 @@ namespace WebApplication2.Controllers
             var createdBook = _bookService.CreateBook(createBookDto);
             return createdBook;
         }
+
+        [HttpGet("debug/count")]
+        public ActionResult<object> GetDatabaseStats()
+        {
+            var stats = new
+            {
+                TotalBooks = _bookService.GetAllBooks().Count(),
+                AvailableBooks = _bookService.GetAvailableBooks().Count(),
+                Books = _bookService.GetAllBooks().Select(b => new { b.Id, b.Title, b.Author })
+            };
+
+            return Ok(stats);
+        }
+
+        [HttpPost("seed")]
+        public IActionResult SeedSampleData()
+        {
+            var sampleBooks = new List<CreateBookRequestDto>
+    {
+        new CreateBookRequestDto { Title = "The Great Gatsby", Author = "F. Scott Fitzgerald", Price = 12.99m, IsAvailable = true },
+        new CreateBookRequestDto { Title = "To Kill a Mockingbird", Author = "Harper Lee", Price = 14.99m, IsAvailable = true },
+        new CreateBookRequestDto { Title = "1984", Author = "George Orwell", Price = 11.99m, IsAvailable = false }
+    };
+
+            foreach (var bookDto in sampleBooks)
+            {
+                _bookService.CreateBook(bookDto);
+            }
+
+            return Ok($"Seeded {sampleBooks.Count} books");
+        }
     }
 }
